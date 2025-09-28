@@ -1,0 +1,53 @@
+Unama (28/06/2025)
+Helena Lúcia Auzier Bibas Fialho - 04094808
+
+Questões discursivas do matérial:
+
+1. Um aplicativo de edição de texto permite que o usuário use a função
+"Desfazer" (Ctrl+Z). Cada ação realizada pelo usuário precisa ser
+desfeita na ordem inversa em que aconteceu.
+Qual estrutura de dados é mais adequada para essa situação: fila ou
+pilha? Explique.
+
+Resposta:
+** Pilha, a pilha seria a estrutura de dados mais adequada pois cada vez que o usuário realizar umação essa ação será colocada no topo da pilha de ações e ao executar "Ctrl+Z" remove a ação que está no topo ou seja a mais recente e assim a executa de forma reversa.  **
+
+2. Um hospital precisa organizar os exames realizados em pacientes
+durante o dia. Cada exame é registrado em ordem cronológica. No fim
+do dia, o sistema deve imprimir esses exames na ordem inversa à que
+foram feitos (do último para o primeiro).
+Que estrutura você usaria para guardar os exames: fila ou pilha?
+Implementaria com array ou lista encadeada? Justifique.
+
+Resposta:
+** A solução mais adequada é usar uma Pilha para armazenar os registros dos exames. Essa pilha seria implementada internamente com uma estrutura de array dinâmico (ArrayList ou similar), pois oferece um excelente equilíbrio entre simplicidade, uso de memória e altíssimo desempenho para as operações de empilhar e desempilhar necessárias para resolver o problema.
+**
+
+3.Um sistema precisa controlar tarefas usando simultaneamente uma fila e uma pilha.
+As tarefas chegam e são inseridas na fila, mas algumas tarefas prioritárias precisam
+ser movidas imediatamente para a pilha, sendo resolvidas antes das demais.
+Explique qual será a ordem final de execução das tarefas e justifique o porquê,
+considerando o funcionamento das duas estruturas.
+
+Resposta:
+
+** 
+Neste sistema híbrido, a ordem final de execução das tarefas será a seguinte:
+
+1.Primeiro, todas as tarefas da Pilha serão executadas, em ordem inversa à que foram adicionadas (a última tarefa prioritária que entrou na pilha será a primeira a sair).
+
+2.Depois, e somente depois que a pilha estiver vazia, as tarefas da Fila serão executadas, na ordem cronológica em que chegaram (a primeira tarefa que entrou na fila será a primeira a sair).
+
+A explicação para essa ordem reside no funcionamento fundamental de cada estrutura de dados e como elas interagem para criar um sistema de prioridades.
+
+O sistema opera com uma lógica de interrupção:
+
+# O fluxo normal de trabalho é a fila (FIFO).
+
+# A pilha (LIFO) funciona como um "modo de emergência" que tem prioridade absoluta sobre a fila.
+
+Dentro do "modo de emergência", a urgência é determinada pela ordem de chegada à pilha (a mais recente é a mais urgente).
+
+Portanto, a ordem final de execução é: primeiro, esvaziar a pilha de todas as tarefas prioritárias (da mais nova para a mais antiga) e, em seguida, processar a fila de tarefas padrão (da mais antiga para a mais nova).
+
+**
